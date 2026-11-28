@@ -77,7 +77,7 @@ export default function ContribuerPage() {
     setPrepare(true);
   }
 
-  function envoyerParEmail() {
+  function preparerEmail() {
     const sujet = encodeURIComponent(`Retour d'expérience NIRD — ${form.etablissement || "établissement"}`);
     const corps = encodeURIComponent(genererMarkdown(form));
     window.location.href = `mailto:?subject=${sujet}&body=${corps}`;
@@ -93,25 +93,50 @@ export default function ContribuerPage() {
         du collectif NIRD.
       </p>
 
+      <section
+        aria-labelledby="exemple-titre"
+        className="mb-8 rounded-xl border border-stone-200 bg-stone-50 p-5 dark:border-stone-800 dark:bg-stone-900"
+      >
+        <p className="mb-2 inline-block rounded-full bg-emerald-600 px-3 py-1 text-xs font-bold uppercase tracking-wide text-white">
+          Exemple
+        </p>
+        <h2 id="exemple-titre" className="mb-2 text-lg font-bold">
+          Le lycée Carnot (Bruay-la-Buissière, Hauts-de-France)
+        </h2>
+        <p className="mb-2 text-sm text-stone-600 dark:text-stone-300">
+          La démarche NIRD est née dans ce lycée, où enseignant·es et élèves ont engagé une
+          bascule progressive de leur parc informatique vers le logiciel libre. Les élèves ont
+          eux-mêmes documenté et présenté la démarche, notamment dans une intervention filmée
+          intitulée « Linux, c&apos;est facile ! ».
+        </p>
+        <p className="mb-2 text-sm font-medium">
+          Ce qu&apos;un autre établissement peut reprendre : impliquer directement les élèves,
+          par exemple via un club informatique, dans l&apos;installation et la présentation de
+          Linux plutôt que de laisser la bascule aux seuls services techniques.
+        </p>
+        <p className="text-xs text-stone-500 dark:text-stone-400">
+          Source :{" "}
+          <a
+            className="underline"
+            href="https://www.cafepedagogique.net/2025/04/27/bruay-labuissiere-voyage-au-centre-du-libre-educatif/"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Café Pédagogique, 27/04/2025
+          </a>
+          .
+        </p>
+      </section>
+
       <div
         role="note"
         className="mb-6 rounded-lg border border-amber-400 bg-amber-50 p-4 text-sm dark:bg-amber-950"
       >
         <p className="mb-1 font-semibold">Comment partager réellement ce retour ?</p>
         <p>
-          Cette application ne dispose pas d&apos;un accès automatisé à la Forge des communs
-          numériques éducatifs. Une fois votre fichier téléchargé, partagez-le vous-même via{" "}
-          <a
-            className="underline"
-            href="https://nird.forge.apps.education.fr/"
-            target="_blank"
-            rel="noreferrer"
-          >
-            le site officiel nird.forge.apps.education.fr
-          </a>{" "}
-          (nécessite généralement un compte de la Forge des communs numériques éducatifs ou un
-          contact avec le collectif enseignant NIRD), ou envoyez-le par e-mail au collectif via le
-          bouton ci-dessous.
+          Cette application ne dispose d&apos;aucun accès automatisé à un service NIRD : rien
+          n&apos;est jamais publié pour vous. Téléchargez votre fichier ci-dessous, puis
+          utilisez l&apos;un des canaux réels listés en bas de page pour le partager vous-même.
         </p>
       </div>
 
@@ -189,20 +214,97 @@ export default function ContribuerPage() {
           </button>
           <button
             type="button"
-            onClick={envoyerParEmail}
+            onClick={preparerEmail}
             className="rounded-lg border border-stone-300 px-6 py-3 font-semibold hover:border-emerald-500 dark:border-stone-700"
           >
-            Envoyer par e-mail
+            Préparer un e-mail
           </button>
         </div>
+        <p className="text-xs text-stone-500 dark:text-stone-400">
+          « Préparer un e-mail » ouvre un brouillon dans votre messagerie, sans destinataire
+          préencodé : c&apos;est à vous de choisir à qui l&apos;envoyer (voir les canaux réels
+          ci-dessous).
+        </p>
 
         {prepare && (
           <p role="status" className="mt-2 text-sm text-emerald-700 dark:text-emerald-400">
             ✅ Fichier préparé et téléchargé localement. Rien n&apos;a été publié automatiquement —
-            partagez-le vous-même via le canal NIRD ci-dessus.
+            partagez-le vous-même via l&apos;un des canaux ci-dessous.
           </p>
         )}
       </form>
+
+      <section
+        aria-labelledby="partage-titre"
+        className="mt-10 rounded-xl border border-stone-200 bg-white p-5 dark:border-stone-800 dark:bg-stone-900"
+      >
+        <h2 id="partage-titre" className="mb-3 text-lg font-bold">
+          Où partager votre REX après téléchargement ?
+        </h2>
+        <p className="mb-4 text-sm text-stone-600 dark:text-stone-300">
+          Ces canaux sont ceux réellement indiqués sur le site officiel{" "}
+          <a
+            className="underline"
+            href="https://nird.forge.apps.education.fr/"
+            target="_blank"
+            rel="noreferrer"
+          >
+            nird.forge.apps.education.fr
+          </a>{" "}
+          — il n&apos;existe pas de page dédiée « contribuer » sur ce site, seulement les liens
+          suivants.
+        </p>
+        <ul className="flex flex-col gap-3 text-sm">
+          <li className="rounded-lg bg-emerald-50 p-3 dark:bg-emerald-950">
+            <a
+              className="font-semibold underline"
+              href="https://edurl.fr/tchap-laforgeedu-nird"
+              target="_blank"
+              rel="noreferrer"
+            >
+              💬 Rejoindre le forum Tchap NIRD
+            </a>
+            <p className="mt-1 text-stone-600 dark:text-stone-300">
+              Canal confirmé sur le site officiel NIRD. Le site précise qu&apos;il s&apos;adresse
+              « dans un premier temps aux enseignantes et enseignants intéressés » ; aucune
+              condition d&apos;accès (compte, adresse académique…) n&apos;est précisée sur le site
+              officiel. Tchap est la messagerie sécurisée de l&apos;État français.
+            </p>
+          </li>
+          <li className="rounded-lg border border-stone-200 p-3 dark:border-stone-800">
+            <span className="font-semibold">✉️ Contact du collectif :</span>{" "}
+            <a className="underline" href="mailto:demarche.nird@ldif.education.gouv.fr">
+              demarche.nird@ldif.education.gouv.fr
+            </a>
+            <p className="mt-1 text-stone-600 dark:text-stone-300">
+              Adresse e-mail publiée sur le site officiel NIRD pour contacter le collectif.
+            </p>
+          </li>
+          <li className="rounded-lg border border-stone-200 p-3 dark:border-stone-800">
+            <a
+              className="font-semibold underline"
+              href="https://mastodon.mim-libre.fr/@demarchenird"
+              target="_blank"
+              rel="noreferrer"
+            >
+              🐘 Compte Mastodon @demarchenird
+            </a>
+            <p className="mt-1 text-stone-600 dark:text-stone-300">
+              Compte public du collectif, ouvert à toutes et tous sans condition d&apos;accès
+              connue.
+            </p>
+          </li>
+        </ul>
+        <div className="mt-4 rounded-lg border border-dashed border-stone-300 p-3 text-sm dark:border-stone-700">
+          <p className="font-semibold">Vous êtes élève, famille ou collectivité ?</p>
+          <p className="mt-1 text-stone-600 dark:text-stone-300">
+            Le forum Tchap s&apos;adresse d&apos;abord aux enseignant·es. Une action simple et
+            réelle : partagez votre fichier téléchargé avec l&apos;enseignant·e ou le
+            référent·e numérique de votre établissement, qui pourra le relayer sur le forum Tchap
+            NIRD ou par e-mail au collectif.
+          </p>
+        </div>
+      </section>
     </div>
   );
 }

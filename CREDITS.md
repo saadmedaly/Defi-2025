@@ -23,6 +23,16 @@ enseignant NIRD et Bureau de la Nuit de l'Info). Aucune URL n'a été inventée.
 | "Linux, c'est facile !" — élèves du lycée Carnot | Vidéo | https://tube-numerique-educatif.apps.education.fr/w/3LXem3XK4asbwZa5R1qGkW |
 | Le projet NIRD présenté par les élèves du lycée Carnot | Vidéo | https://tube-numerique-educatif.apps.education.fr/w/pZCnzPKTYX2iF38Qh4ZGmq |
 
+Canaux de contribution réels, vérifiés directement sur https://nird.forge.apps.education.fr/
+(aucune condition d'accès n'y est précisée) :
+
+| Canal | URL |
+|---|---|
+| Forum Tchap NIRD | https://edurl.fr/tchap-laforgeedu-nird |
+| Salon Tchap NIRD | https://edurl.fr/tchap-demarche-nird |
+| Contact e-mail du collectif | demarche.nird@ldif.education.gouv.fr |
+| Compte Mastodon du collectif | https://mastodon.mim-libre.fr/@demarchenird |
+
 ## Contenu produit par l'équipe
 
 - Les questions du diagnostic, le catalogue d'actions, les textes par profil et les scores
